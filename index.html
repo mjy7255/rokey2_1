@@ -7,54 +7,172 @@
   <title>스터디 활동 기록</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
       background: #f4f6f9;
+      color: #1f2937;
       margin: 0;
-      padding: 30px;
+      padding: 30px 18px;
+      line-height: 1.6;
     }
 
     .container {
       max-width: 850px;
       margin: auto;
       background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px #0001;
+      padding: 34px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px #0f172a14;
+    }
+
+    .page-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
     }
 
     h1, h2 {
       color: #253858;
     }
 
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
     h2 {
-      margin-top: 35px;
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 2px 0 0;
+      color: #1d4ed8;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .stat-value strong {
+      font-size: inherit;
+    }
+
+    .stat-value .date-value {
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .stat-unit {
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .form-section {
+      margin-top: 32px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      min-width: 0;
     }
 
     label {
       display: block;
-      margin-top: 18px;
-      font-weight: bold;
+      margin-top: 16px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     input, textarea {
       width: 100%;
-      box-sizing: border-box;
-      padding: 12px;
       margin-top: 7px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: white;
+      color: #1f2937;
       font: inherit;
     }
 
+    input:focus, textarea:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: #2563eb;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
     button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
       background: #2563eb;
       color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 6px;
-      margin-top: 12px;
-      margin-right: 8px;
+      font: inherit;
       cursor: pointer;
     }
 
@@ -75,27 +193,6 @@
       background: #334155;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 25px;
-    }
-
-    th, td {
-      border: 1px solid #ddd;
-      padding: 12px;
-      text-align: left;
-      white-space: pre-wrap;
-    }
-
-    th {
-      background: #eef2ff;
-    }
-
     .notice {
       margin-top: 12px;
       color: #666;
@@ -109,8 +206,140 @@
       color: #253858;
     }
 
+    .list-section {
+      margin-top: 38px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .count-badge {
+      flex: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .record-list {
+      margin-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .record {
+      padding: 18px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .record-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .record-date {
+      color: #475569;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .people-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .record-report {
+      color: #64748b;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .record-report a {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
     a {
       color: #2563eb;
+      overflow-wrap: anywhere;
+    }
+
+    .record-content {
+      margin: 8px 0 0;
+      color: #1f2937;
+      font-size: 15px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 28px 0;
+      border-bottom: 1px solid #e5e7eb;
+      color: #64748b;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .container {
+        padding: 22px 18px;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .button-row {
+        flex-direction: column;
+      }
+
+      .button-row button {
+        width: 100%;
+      }
+
+      .record-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .record-report {
+        margin-top: 4px;
+        text-align: left;
+      }
     }
   </style>
 </head>
@@ -119,100 +348,140 @@
 
 <div class="container">
 
-  <h1>📚 스터디 활동 기록</h1>
+  <header class="page-header">
+    <span class="badge">STUDY LOG</span>
+    <h1>스터디 활동 기록</h1>
+    <p class="subtitle">
+      스터디 참여 현황과 활동 내용을 관리하는 페이지입니다.
+    </p>
+  </header>
 
-  <p>
-    스터디 참여 현황과 활동 내용을 관리하는 페이지입니다.
-  </p>
+  <!-- 활동 통계 -->
+  <section class="stats" aria-label="스터디 활동 통계">
+    <article class="stat-card">
+      <span class="stat-label">총 활동 기록</span>
+      <p class="stat-value">
+        <strong id="totalRecords">0</strong>
+        <span class="stat-unit">건</span>
+      </p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">누적 참여 인원</span>
+      <p class="stat-value">
+        <strong id="totalPeople">0</strong>
+        <span class="stat-unit">명</span>
+      </p>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">최근 활동일</span>
+      <p class="stat-value">
+        <strong id="latestDate" class="date-value">-</strong>
+      </p>
+    </article>
+  </section>
 
   <!-- 활동 기록 등록 -->
-  <h2>✏️ 활동 기록 등록</h2>
+  <section class="form-section">
+    <h2>✏️ 활동 기록 등록</h2>
 
-  <label for="date">활동 날짜</label>
-  <input type="date" id="date">
+    <div class="field-row">
+      <div class="field">
+        <label for="date">활동 날짜</label>
+        <input type="date" id="date">
+      </div>
 
-  <label for="people">참여 인원</label>
-  <input
-    type="number"
-    id="people"
-    min="1"
-    placeholder="예: 5"
-  >
+      <div class="field">
+        <label for="people">참여 인원</label>
+        <input
+          type="number"
+          id="people"
+          min="1"
+          placeholder="예: 5"
+        >
+      </div>
+    </div>
 
-  <label for="content">활동 내용</label>
-  <textarea
-    id="content"
-    rows="5"
-    placeholder="스터디 활동 내용을 입력하세요"
-  ></textarea>
+    <div class="field">
+      <label for="content">활동 내용</label>
+      <textarea
+        id="content"
+        rows="5"
+        placeholder="스터디 활동 내용을 입력하세요"
+      ></textarea>
+    </div>
+  </section>
 
   <!-- 보고서 -->
-  <h2>📎 스터디 보고서</h2>
+  <section class="form-section">
+    <h2>📎 스터디 보고서</h2>
 
-  <label for="reportName">보고서 이름</label>
-  <input
-    type="text"
-    id="reportName"
-    placeholder="예: 11기_2차-1조_스터디.pdf"
-  >
+    <div class="field-row">
+      <div class="field">
+        <label for="reportName">보고서 이름</label>
+        <input
+          type="text"
+          id="reportName"
+          placeholder="예: 11기_2차-1조_스터디.pdf"
+        >
+      </div>
 
-  <label for="reportUrl">보고서 공유 URL</label>
-  <input
-    type="text"
-    id="reportUrl"
-    placeholder="Report/study.pdf 또는 https://..."
-  >
+      <div class="field">
+        <label for="reportUrl">보고서 공유 URL</label>
+        <input
+          type="text"
+          id="reportUrl"
+          placeholder="Report/study.pdf 또는 https://..."
+        >
+      </div>
+    </div>
 
-  <p class="notice">
-    보고서 파일은 GitHub 저장소의 Report 폴더에
-    별도로 업로드해야 합니다.
-  </p>
+    <p class="notice">
+      보고서 파일은 GitHub 저장소의 Report 폴더에
+      별도로 업로드해야 합니다.
+    </p>
+  </section>
 
-  <button
-    type="button"
-    id="addButton"
-    onclick="addRecord()"
-    disabled
-  >
-    ➕ 기록 추가
-  </button>
+  <div class="button-row">
+    <button
+      type="button"
+      id="addButton"
+      onclick="addRecord()"
+      disabled
+    >
+      ➕ 기록 추가
+    </button>
 
-  <button
-    type="button"
-    id="downloadButton"
-    onclick="downloadJSON()"
-    disabled
-  >
-    💾 JSON 다운로드
-  </button>
+    <button
+      type="button"
+      id="downloadButton"
+      onclick="downloadJSON()"
+      disabled
+    >
+      💾 JSON 다운로드
+    </button>
 
-  <button
-    type="button"
-    class="secondary"
-    onclick="loadRecords()"
-  >
-    🔄 최신 기록 불러오기
-  </button>
+    <button
+      type="button"
+      class="secondary"
+      onclick="loadRecords()"
+    >
+      🔄 최신 기록 불러오기
+    </button>
+  </div>
 
-  <p id="status" class="status"></p>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
 
   <!-- 활동 기록 목록 -->
-  <h2>📋 스터디 활동 기록 목록</h2>
+  <section class="list-section">
+    <div class="section-head">
+      <h2>📋 스터디 활동 기록 목록</h2>
+      <span class="count-badge" id="recordCount">0건</span>
+    </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>날짜</th>
-          <th>참여 인원</th>
-          <th>활동 내용</th>
-          <th>보고서</th>
-        </tr>
-      </thead>
-
-      <tbody id="records"></tbody>
-    </table>
-  </div>
+    <div id="records" class="record-list"></div>
+  </section>
 
   <p class="notice">
     새 기록은 우선 현재 브라우저에 임시 저장됩니다.
@@ -505,7 +774,7 @@
     }
 
 
-    // 화면 갱신
+    // 화면 갱신 (통계 + 목록)
     renderRecords();
 
 
@@ -526,33 +795,115 @@
 
 
   // ====================================
-  // 6. 활동 기록 목록 표시
+  // 6. 활동 통계 계산
   // ====================================
+
+  function updateStats() {
+
+    let totalPeople = 0;
+
+    let latestDate = "";
+
+    records.forEach(record => {
+
+      const people =
+        Number(record.people);
+
+      if (
+        Number.isFinite(people) &&
+        people > 0
+      ) {
+
+        totalPeople += people;
+
+      }
+
+      const date =
+        record.date;
+
+      if (
+        typeof date === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+        (!latestDate || date > latestDate)
+      ) {
+
+        latestDate = date;
+
+      }
+
+    });
+
+    document.getElementById("totalRecords")
+      .textContent = String(records.length);
+
+    document.getElementById("totalPeople")
+      .textContent = String(totalPeople);
+
+    document.getElementById("latestDate")
+      .textContent = latestDate || "-";
+
+    document.getElementById("recordCount")
+      .textContent = records.length + "건";
+  }
+
+
+  // ====================================
+  // 7. 활동 기록 목록 표시
+  // ====================================
+
+  function makeReportUrl(rawUrl) {
+
+    if (!rawUrl) {
+      return null;
+    }
+
+    try {
+
+      const url = new URL(
+        rawUrl,
+        window.location.href
+      );
+
+      if (
+        url.protocol === "https:" ||
+        url.protocol === "http:"
+      ) {
+
+        return url;
+
+      }
+
+    } catch (error) {
+
+      return null;
+
+    }
+
+    return null;
+  }
+
 
   function renderRecords() {
 
-    const tbody =
+    updateStats();
+
+    const list =
       document.getElementById("records");
 
-    tbody.replaceChildren();
+    list.replaceChildren();
 
 
     if (records.length === 0) {
 
-      const row =
-        document.createElement("tr");
+      const empty =
+        document.createElement("p");
 
-      const cell =
-        document.createElement("td");
+      empty.className = "empty-state";
 
-      cell.colSpan = 4;
-
-      cell.textContent =
+      empty.textContent =
         "등록된 활동 기록이 없습니다.";
 
-      row.appendChild(cell);
-
-      tbody.appendChild(row);
+      list.appendChild(empty);
 
       return;
     }
@@ -560,103 +911,134 @@
 
     records.forEach(record => {
 
-      const row =
-        document.createElement("tr");
+      const item =
+        document.createElement("article");
+
+      item.className = "record";
+
+
+      const top =
+        document.createElement("div");
+
+      top.className = "record-top";
+
+
+      const meta =
+        document.createElement("div");
+
+      meta.className = "record-meta";
 
 
       // 날짜
-      const dateCell =
-        document.createElement("td");
+      const date =
+        document.createElement("span");
 
-      dateCell.textContent =
+      date.className = "record-date";
+
+      date.textContent =
         record.date ?? "";
 
-      row.appendChild(dateCell);
+      meta.appendChild(date);
 
 
       // 참여 인원
-      const peopleCell =
-        document.createElement("td");
+      if (
+        record.people !== undefined &&
+        record.people !== null &&
+        record.people !== ""
+      ) {
 
-      peopleCell.textContent =
-        record.people ?? "";
+        const people =
+          document.createElement("span");
 
-      row.appendChild(peopleCell);
+        people.className = "people-badge";
 
+        people.textContent =
+          record.people + "명";
 
-      // 활동 내용
-      const contentCell =
-        document.createElement("td");
+        meta.appendChild(people);
+      }
 
-      contentCell.textContent =
-        record.content ?? "";
-
-      row.appendChild(contentCell);
+      top.appendChild(meta);
 
 
-      // 보고서
-      const reportCell =
-        document.createElement("td");
+      // 보고서 링크
+      const report =
+        document.createElement("div");
 
-      if (record.reportUrl) {
+      report.className = "record-report";
 
-        try {
+      const reportUrl =
+        typeof record.reportUrl === "string"
+          ? record.reportUrl.trim()
+          : "";
 
-          const url = new URL(
-            record.reportUrl,
-            window.location.href
-          );
+      if (reportUrl) {
 
-          if (
-            url.protocol === "https:" ||
-            url.protocol === "http:"
-          ) {
+        const url =
+          makeReportUrl(reportUrl);
 
-            const link =
-              document.createElement("a");
+        if (url) {
 
-            link.href = url.href;
+          const link =
+            document.createElement("a");
 
-            link.textContent =
-              record.reportName || "보고서 보기";
+          link.href = url.href;
 
-            link.target = "_blank";
+          link.textContent =
+            record.reportName || "보고서 보기";
 
-            link.rel =
-              "noopener noreferrer";
+          link.target = "_blank";
 
-            reportCell.appendChild(link);
+          link.rel =
+            "noopener noreferrer";
 
-          } else {
+          link.title = url.href;
 
-            reportCell.textContent =
-              "지원하지 않는 링크";
+          report.appendChild(link);
 
-          }
+        } else {
 
-        } catch (error) {
-
-          reportCell.textContent =
+          report.textContent =
             "유효하지 않은 링크";
 
         }
 
+      } else if (record.reportName) {
+
+        report.textContent =
+          record.reportName;
+
       } else {
 
-        reportCell.textContent = "-";
+        report.textContent = "-";
 
       }
 
-      row.appendChild(reportCell);
+      top.appendChild(report);
 
-      tbody.appendChild(row);
+      item.appendChild(top);
+
+
+      // 활동 내용 (줄바꿈 보존)
+      const content =
+        document.createElement("p");
+
+      content.className = "record-content";
+
+      content.textContent =
+        record.content ?? "";
+
+      item.appendChild(content);
+
+      list.appendChild(item);
 
     });
   }
 
 
   // ====================================
-  // 7. JSON 파일 다운로드
+  // 8. JSON 파일 다운로드
   // ====================================
 
   function downloadJSON() {
@@ -710,7 +1092,7 @@
 
 
   // ====================================
-  // 8. 페이지 접속 시 자동 실행
+  // 9. 페이지 접속 시 자동 실행
   // ====================================
 
   document.addEventListener(
