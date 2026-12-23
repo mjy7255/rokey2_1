@@ -85,6 +85,13 @@
   },
   {
     "category": "ROS2",
+    "title": "ROS2 시험대비 문제은행 | 통합 문제 100",
+    "path": "html모음집/ROS2_시험대비.html",
+    "description": "ROS2 시험대비 문제은행 | 통합 문제 100 학습 자료.",
+    "tags": []
+  },
+  {
+    "category": "ROS2",
     "title": "ROS2 응용편 스터디 노트",
     "path": "html모음집/ros2_app_study.html",
     "description": "ROS2 응용편 내용을 한 번에 몰아보는 스터디 노트.",
@@ -93,13 +100,6 @@
       "응용",
       "스터디"
     ]
-  },
-  {
-    "category": "ROS2",
-    "title": "ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시",
-    "path": "html모음집/ROS2_입문3_7시_복습.html",
-    "description": "ROS2 입문 3~7차시 | 요구사항 · 구조도 · 테스트 · 출력예시 학습 자료.",
-    "tags": []
   },
   {
     "category": "ROS2",
