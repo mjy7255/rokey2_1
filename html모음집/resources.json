@@ -53,6 +53,13 @@
   },
   {
     "category": "ROS2",
+    "title": "ros2 5주차 | 요구사항·구조도·테스트",
+    "path": "html모음집/ROS2_5주차_실습.html",
+    "description": "ros2 5주차 | 요구사항·구조도·테스트 학습 자료.",
+    "tags": []
+  },
+  {
+    "category": "ROS2",
     "title": "ROS2 factory_interface / factory_logistics 코드 설명",
     "path": "html모음집/factory_logistics_explained.html",
     "description": "ROS2 factory_interface / factory_logistics 코드 설명 학습 자료.",
