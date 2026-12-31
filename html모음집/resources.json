@@ -113,6 +113,13 @@
   },
   {
     "category": "ROS2",
+    "title": "ROS2 위험 구역 감시 프로젝트예습 | 만화 학습 가이드",
+    "path": "html모음집/ROS2_위험구역감시_프로젝트예습.html",
+    "description": "ROS2 위험 구역 감시 프로젝트예습 | 만화 학습 가이드 학습 자료.",
+    "tags": []
+  },
+  {
+    "category": "ROS2",
     "title": "ROS2 응용편 스터디 노트",
     "path": "html모음집/ros2_app_study.html",
     "description": "ROS2 응용편 내용을 한 번에 몰아보는 스터디 노트.",
